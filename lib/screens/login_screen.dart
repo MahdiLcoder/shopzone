@@ -47,11 +47,15 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(28),
             child: Column(
               children: [
-                const Icon(Icons.storefront, size: 64, color: AppColors.accent),
+                Image.asset('assets/images/logo.png', height: 80),
                 const SizedBox(height: 12),
-                const Text('ShopZone',
-                    style: TextStyle(
-                        fontSize: 30, fontWeight: FontWeight.w800, color: Colors.white)),
+                const Text.rich(
+                  TextSpan(children: [
+                    TextSpan(text: 'Shop', style: TextStyle(color: Colors.white)),
+                    TextSpan(text: 'Zone', style: TextStyle(color: AppColors.accent)),
+                  ]),
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
+                ),
                 const SizedBox(height: 6),
                 Text(_isLogin ? 'Welcome back!' : 'Create your account',
                     style: TextStyle(color: Colors.white70, fontSize: 15)),
