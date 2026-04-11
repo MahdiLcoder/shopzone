@@ -104,7 +104,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           )),
                           const SizedBox(width: 8),
                           Text('${p.rating} (${p.reviewCount} reviews)',
-                              style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                              style: TextStyle(color: AppColors.textSecondary(context), fontSize: 13)),
                         ],
                       ),
                       const SizedBox(height: 12),
@@ -124,7 +124,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             Text('\$${p.price.toStringAsFixed(2)}',
                                 style: TextStyle(
                                     fontSize: 16,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.textSecondary(context),
                                     decoration: TextDecoration.lineThrough)),
                             const SizedBox(width: 8),
                             Container(
@@ -161,7 +161,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(height: 8),
                       Text(p.description ?? 'No description available.',
                           style: TextStyle(
-                              color: AppColors.textSecondary, fontSize: 14, height: 1.6)),
+                              color: AppColors.textSecondary(context), fontSize: 14, height: 1.6)),
                     ],
                   ),
                 ),
