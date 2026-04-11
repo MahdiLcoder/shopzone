@@ -46,7 +46,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
           children: [
             Icon(Icons.location_off, size: 64, color: Colors.grey[300]),
             const SizedBox(height: 12),
-            const Text('No addresses yet', style: TextStyle(color: AppColors.textSecondary)),
+            Text('No addresses yet', style: TextStyle(color: AppColors.textSecondary(context))),
           ],
         ),
       )
@@ -118,14 +118,14 @@ class _AddressesScreenState extends State<AddressesScreen> {
                   if (a['address_line2'] != null && a['address_line2'].toString().isNotEmpty)
                     Text(a['address_line2']),
                   Text('${a['city'] ?? ''}, ${a['state'] ?? ''} ${a['zip_code'] ?? ''}'),
-                  Text(a['country'] ?? '', style: TextStyle(color: AppColors.textSecondary)),
+                  Text(a['country'] ?? '', style: TextStyle(color: AppColors.textSecondary(context))),
                   if (a['phone'] != null) ...[
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(Icons.phone, size: 14, color: AppColors.textSecondary),
+                        Icon(Icons.phone, size: 14, color: AppColors.textSecondary(context)),
                         const SizedBox(width: 4),
-                        Text(a['phone'], style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                        Text(a['phone'], style: TextStyle(color: AppColors.textSecondary(context), fontSize: 13)),
                       ],
                     ),
                   ],

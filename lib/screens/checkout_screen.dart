@@ -92,10 +92,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             const Text('Order Placed!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text('Order #${orderId.substring(0, 8)}',
-                style: TextStyle(color: AppColors.textSecondary)),
+                style: TextStyle(color: AppColors.textSecondary(context))),
             const SizedBox(height: 6),
-            const Text('Thank you for your purchase!',
-                style: TextStyle(color: AppColors.textSecondary), textAlign: TextAlign.center),
+            Text('Thank you for your purchase!',
+                style: TextStyle(color: AppColors.textSecondary(context)), textAlign: TextAlign.center),
           ],
         ),
         actions: [
@@ -188,7 +188,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         )
                       else
-                        const Text('No address selected', style: TextStyle(color: AppColors.textSecondary)),
+                        Text('No address selected', style: TextStyle(color: AppColors.textSecondary(context))),
                       const SizedBox(height: 12),
                       OutlinedButton.icon(
                         onPressed: () async {
@@ -239,7 +239,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           children: [
                             Expanded(child: Text(item.name, style: const TextStyle(fontSize: 13),
                                 maxLines: 1, overflow: TextOverflow.ellipsis)),
-                            Text('x${item.quantity}', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                            Text('x${item.quantity}', style: TextStyle(color: AppColors.textSecondary(context), fontSize: 13)),
                             const SizedBox(width: 12),
                             Text('\$${item.total.toStringAsFixed(2)}',
                                 style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
@@ -289,14 +289,14 @@ class _PaymentOption extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, color: selected ? AppColors.accent : AppColors.textSecondary),
+            Icon(icon, color: selected ? AppColors.accent : AppColors.textSecondary(context)),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                  Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                  Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
                 ],
               ),
             ),

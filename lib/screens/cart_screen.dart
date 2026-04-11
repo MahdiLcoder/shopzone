@@ -34,7 +34,7 @@ class _CartScreenState extends State<CartScreen> {
             Icon(Icons.shopping_bag_outlined, size: 80, color: Colors.grey[300]),
             const SizedBox(height: 16),
             Text('Your cart is empty',
-                style: TextStyle(fontSize: 18, color: AppColors.textSecondary)),
+                style: TextStyle(fontSize: 18, color: AppColors.textSecondary(context))),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -228,13 +228,13 @@ class _SummaryRow extends StatelessWidget {
             style: TextStyle(
               fontSize: bold ? 17 : 14,
               fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-              color: bold ? AppColors.textPrimary : AppColors.textSecondary,
+              color: bold ? AppColors.textPrimary(context) : AppColors.textSecondary(context),
             )),
         Text(value,
             style: TextStyle(
               fontSize: bold ? 17 : 14,
               fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              color: bold ? AppColors.primary : AppColors.textPrimary,
+              color: bold ? AppColors.primary : AppColors.textPrimary(context),
             )),
       ],
     );

@@ -34,7 +34,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
       case 'out_for_delivery': return Colors.teal;
       case 'delivered': return AppColors.success;
       case 'cancelled': return AppColors.accent;
-      default: return AppColors.textSecondary;
+      default: return AppColors.textSecondary(context);
     }
   }
 
@@ -51,7 +51,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           children: [
             Icon(Icons.receipt_long, size: 64, color: Colors.grey[300]),
             const SizedBox(height: 12),
-            const Text('No orders yet', style: TextStyle(color: AppColors.textSecondary)),
+            Text('No orders yet', style: TextStyle(color: AppColors.textSecondary(context))),
           ],
         ),
       )
@@ -100,7 +100,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                     ),
                     const SizedBox(height: 10),
                     Text(o['created_at']?.toString().substring(0, 10) ?? '',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
                     const Divider(height: 20),
                     ...items.take(3).map((item) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
@@ -108,13 +108,13 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                         children: [
                           Expanded(child: Text('${item['product_name']}',
                               style: const TextStyle(fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis)),
-                          Text('x${item['quantity']}', style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                          Text('x${item['quantity']}', style: TextStyle(color: AppColors.textSecondary(context), fontSize: 13)),
                         ],
                       ),
                     )),
                     if (items.length > 3)
                       Text('+${items.length - 3} more items',
-                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
                     const Divider(height: 20),
                     Row(
                       children: [
@@ -128,9 +128,9 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const Icon(Icons.local_shipping_outlined, size: 14, color: AppColors.textSecondary),
+                          Icon(Icons.local_shipping_outlined, size: 14, color: AppColors.textSecondary(context)),
                           const SizedBox(width: 4),
-                          Text(o['latest_tracking'], style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                          Text(o['latest_tracking'], style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
                         ],
                       ),
                     ],
@@ -206,10 +206,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 if (_order?['tracking_number'] != null) ...[
                   Row(
                     children: [
-                      const Icon(Icons.qr_code, size: 16, color: AppColors.textSecondary),
+                      Icon(Icons.qr_code, size: 16, color: AppColors.textSecondary(context)),
                       const SizedBox(width: 4),
                       Text('Tracking: ${_order!['tracking_number']}',
-                          style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                          style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -217,10 +217,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 if (_order?['estimated_delivery'] != null)
                   Row(
                     children: [
-                      const Icon(Icons.calendar_today, size: 14, color: AppColors.textSecondary),
+                      Icon(Icons.calendar_today, size: 14, color: AppColors.textSecondary(context)),
                       const SizedBox(width: 4),
                       Text('Est. delivery: ${_order!['estimated_delivery'].toString().substring(0, 10)}',
-                          style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                          style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
                     ],
                   ),
               ],
@@ -283,15 +283,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                               Text(statusLabel[0].toUpperCase() + statusLabel.substring(1),
                                   style: TextStyle(
                                     fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
-                                    color: isCompleted ? AppColors.textPrimary : AppColors.textSecondary,
+                                    color: isCompleted ? AppColors.textPrimary(context) : AppColors.textSecondary(context),
                                     fontSize: isCurrent ? 15 : 14,
                                   )),
                               if (trackingEntry != null) ...[
                                 const SizedBox(height: 2),
                                 Text(trackingEntry['description'] ?? '',
-                                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
                                 Text(trackingEntry['created_at']?.toString().substring(0, 16) ?? '',
-                                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary(context))),
                               ],
                             ],
                           ),
@@ -323,7 +323,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   child: Row(
                     children: [
                       Expanded(child: Text(item['product_name'] ?? '', style: const TextStyle(fontSize: 14))),
-                      Text('x${item['quantity']}', style: TextStyle(color: AppColors.textSecondary)),
+                      Text('x${item['quantity']}', style: TextStyle(color: AppColors.textSecondary(context))),
                       const SizedBox(width: 12),
                       Text('\$${double.parse(item['unit_price'].toString()).toStringAsFixed(2)}',
                           style: const TextStyle(fontWeight: FontWeight.w600)),

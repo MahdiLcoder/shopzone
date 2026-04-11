@@ -75,7 +75,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text('${_reviews.length} reviews',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                        style: TextStyle(color: AppColors.textSecondary(context), fontSize: 13)),
                   ],
                 ),
                 const SizedBox(width: 24),
@@ -145,9 +145,9 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           ),
 
           if (_reviews.isEmpty)
-            const Center(child: Padding(
+            Center(child: Padding(
               padding: EdgeInsets.all(32),
-              child: Text('No reviews yet. Be the first!', style: TextStyle(color: AppColors.textSecondary)),
+              child: Text('No reviews yet. Be the first!', style: TextStyle(color: AppColors.textSecondary(context))),
             )),
           ..._reviews.map((r) => _ReviewCard(review: r, onHelpful: () async {
             await ApiService.markHelpful(r['id']);
@@ -176,7 +176,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             children: [
               const Text('Write a Review', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
-              Text(widget.productName, style: TextStyle(color: AppColors.textSecondary)),
+              Text(widget.productName, style: TextStyle(color: AppColors.textSecondary(context))),
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -289,7 +289,7 @@ class _ReviewCard extends StatelessWidget {
                         )),
                         const SizedBox(width: 6),
                         Text(review['created_at']?.toString().substring(0, 10) ?? '',
-                            style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                            style: TextStyle(fontSize: 11, color: AppColors.textSecondary(context))),
                       ],
                     ),
                   ],
@@ -303,17 +303,17 @@ class _ReviewCard extends StatelessWidget {
           ],
           if (review['comment'] != null) ...[
             const SizedBox(height: 6),
-            Text(review['comment'], style: TextStyle(color: AppColors.textSecondary, height: 1.5)),
+            Text(review['comment'], style: TextStyle(color: AppColors.textSecondary(context), height: 1.5)),
           ],
           const SizedBox(height: 10),
           GestureDetector(
             onTap: onHelpful,
             child: Row(
               children: [
-                const Icon(Icons.thumb_up_outlined, size: 16, color: AppColors.textSecondary),
+                Icon(Icons.thumb_up_outlined, size: 16, color: AppColors.textSecondary(context)),
                 const SizedBox(width: 4),
                 Text('Helpful (${review['helpful_count'] ?? 0})',
-                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
               ],
             ),
           ),

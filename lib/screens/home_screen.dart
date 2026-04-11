@@ -278,7 +278,7 @@ class _CategoryChip extends StatelessWidget {
         selected: selected,
         onSelected: (_) => onTap(),
         selectedColor: AppColors.primary,
-        labelStyle: TextStyle(color: selected ? Colors.white : AppColors.textPrimary),
+        labelStyle: TextStyle(color: selected ? Colors.white : AppColors.textPrimary(context)),
       ),
     );
   }
@@ -361,9 +361,9 @@ class _ProductCard extends StatelessWidget {
                         if (product.discountPrice != null) ...[
                           const SizedBox(width: 6),
                           Text('\$${product.price.toStringAsFixed(2)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.textSecondary,
+                                  color: AppColors.textSecondary(context),
                                   decoration: TextDecoration.lineThrough)),
                         ],
                       ],
