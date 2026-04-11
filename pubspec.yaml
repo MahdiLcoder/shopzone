@@ -1,7 +1,7 @@
 name: ecommerce_app
 description: E-Commerce Flutter App with PostgreSQL backend
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: '>=3.1.0 <4.0.0'
@@ -21,6 +21,12 @@ dependencies:
   badges: ^3.1.2
   smooth_page_indicator: ^1.1.0
   cupertino_icons: ^1.0.6
+  # Stripe payments
+  flutter_stripe: ^10.1.1
+  # Push notifications (uncomment after Firebase setup)
+  # firebase_core: ^2.25.0
+  # firebase_messaging: ^14.7.0
+  # flutter_local_notifications: ^17.0.0
 
 dev_dependencies:
   flutter_test:
