@@ -8,6 +8,8 @@ import '../providers/cart_provider.dart';
 import '../utils/constants.dart';
 import 'product_detail_screen.dart';
 import 'cart_screen.dart';
+import 'settings_screen.dart';
+import 'order_tracking_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -61,6 +63,11 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('ShopZone'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const OrdersListScreen())),
+          ),
+          IconButton(
             icon: badges.Badge(
               badgeContent: Text('${cart.itemCount}',
                   style: const TextStyle(color: Colors.white, fontSize: 10)),
@@ -69,6 +76,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             onPressed: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => const CartScreen())),
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const SettingsScreen())),
           ),
           const SizedBox(width: 8),
         ],
@@ -88,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   hintText: 'Search products...',
                   prefixIcon: const Icon(Icons.search),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppColors.cardColor(context),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(14),
                     borderSide: BorderSide.none,
@@ -231,13 +243,17 @@ class _FeaturedCard extends StatelessWidget {
                 children: [
                   Text(product.name,
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 4),
                   Text('\$${product.effectivePrice.toStringAsFixed(2)}',
                       style: const TextStyle(
-                          color: AppColors.accent, fontSize: 18, fontWeight: FontWeight.w800)),
+                          color: AppColors.accent,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800)),
                 ],
               ),
             ),
@@ -246,14 +262,17 @@ class _FeaturedCard extends StatelessWidget {
                 top: 12,
                 right: 12,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: AppColors.accent,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text('-${product.discountPercent}%',
                       style: const TextStyle(
-                          color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700)),
                 ),
               ),
           ],
@@ -267,7 +286,8 @@ class _CategoryChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  const _CategoryChip({required this.label, required this.selected, required this.onTap});
+  const _CategoryChip(
+      {required this.label, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -278,7 +298,8 @@ class _CategoryChip extends StatelessWidget {
         selected: selected,
         onSelected: (_) => onTap(),
         selectedColor: AppColors.primary,
-        labelStyle: TextStyle(color: selected ? Colors.white : AppColors.textPrimary(context)),
+        labelStyle: TextStyle(
+            color: selected ? Colors.white : AppColors.textPrimary(context)),
       ),
     );
   }
@@ -295,10 +316,13 @@ class _ProductCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.cardColor(context),
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2)),
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                blurRadius: 8,
+                offset: const Offset(0, 2)),
           ],
         ),
         child: Column(
@@ -309,7 +333,8 @@ class _ProductCard extends StatelessWidget {
               child: Stack(
                 children: [
                   ClipRRect(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                    borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(14)),
                     child: CachedNetworkImage(
                       imageUrl: product.primaryImage,
                       width: double.infinity,
@@ -321,13 +346,17 @@ class _ProductCard extends StatelessWidget {
                       top: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
                           color: AppColors.accent,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text('-${product.discountPercent}%',
-                            style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600)),
                       ),
                     ),
                 ],
@@ -343,21 +372,26 @@ class _ProductCard extends StatelessWidget {
                     Text(product.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                        style: const TextStyle(
+                            fontSize: 13, fontWeight: FontWeight.w500)),
                     const Spacer(),
                     Row(
                       children: [
                         const Icon(Icons.star, size: 14, color: AppColors.star),
                         const SizedBox(width: 2),
-                        Text('${product.rating}', style: const TextStyle(fontSize: 12)),
+                        Text('${product.rating}',
+                            style: const TextStyle(fontSize: 12)),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        Text('\$${product.effectivePrice.toStringAsFixed(2)}',
+                        Text(
+                            '\$${product.effectivePrice.toStringAsFixed(2)}',
                             style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary)),
                         if (product.discountPrice != null) ...[
                           const SizedBox(width: 6),
                           Text('\$${product.price.toStringAsFixed(2)}',

@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../utils/constants.dart';
+import 'checkout_screen.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -31,10 +32,13 @@ class _CartScreenState extends State<CartScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.shopping_bag_outlined, size: 80, color: Colors.grey[300]),
+            Icon(Icons.shopping_bag_outlined,
+                size: 80, color: Colors.grey[300]),
             const SizedBox(height: 16),
             Text('Your cart is empty',
-                style: TextStyle(fontSize: 18, color: AppColors.textSecondary(context))),
+                style: TextStyle(
+                    fontSize: 18,
+                    color: AppColors.textSecondary(context))),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -49,17 +53,19 @@ class _CartScreenState extends State<CartScreen> {
             child: ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: cart.items.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, __) =>
+              const SizedBox(height: 12),
               itemBuilder: (_, i) {
                 final item = cart.items[i];
                 return Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.cardColor(context),
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
+                        color:
+                        Colors.black.withValues(alpha: 0.04),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -80,19 +86,22 @@ class _CartScreenState extends State<CartScreen> {
                           width: 80,
                           height: 80,
                           color: Colors.grey[200],
-                          child: const Icon(Icons.image, color: Colors.grey),
+                          child: const Icon(Icons.image,
+                              color: Colors.grey),
                         ),
                       ),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
                           children: [
                             Text(item.name,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                    fontSize: 14, fontWeight: FontWeight.w500)),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500)),
                             const SizedBox(height: 6),
                             Text(
                               '\$${item.effectivePrice.toStringAsFixed(2)}',
@@ -109,36 +118,49 @@ class _CartScreenState extends State<CartScreen> {
                         children: [
                           Container(
                             decoration: BoxDecoration(
-                              border: Border.all(color: Colors.grey[300]!),
-                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                  color: AppColors.border(context)),
+                              borderRadius:
+                              BorderRadius.circular(8),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 _QtyButton(
                                   icon: Icons.remove,
-                                  onTap: () => cart.updateQuantity(
-                                      item.id, item.quantity - 1),
+                                  onTap: () =>
+                                      cart.updateQuantity(
+                                          item.id,
+                                          item.quantity - 1),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  padding:
+                                  const EdgeInsets.symmetric(
+                                      horizontal: 12),
                                   child: Text('${item.quantity}',
                                       style: const TextStyle(
-                                          fontSize: 14, fontWeight: FontWeight.w600)),
+                                          fontSize: 14,
+                                          fontWeight:
+                                          FontWeight.w600)),
                                 ),
                                 _QtyButton(
                                   icon: Icons.add,
-                                  onTap: () => cart.updateQuantity(
-                                      item.id, item.quantity + 1),
+                                  onTap: () =>
+                                      cart.updateQuantity(
+                                          item.id,
+                                          item.quantity + 1),
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(height: 8),
                           GestureDetector(
-                            onTap: () => cart.removeItem(item.id),
-                            child: const Icon(Icons.delete_outline,
-                                color: AppColors.accent, size: 20),
+                            onTap: () =>
+                                cart.removeItem(item.id),
+                            child: const Icon(
+                                Icons.delete_outline,
+                                color: AppColors.accent,
+                                size: 20),
                           ),
                         ],
                       ),
@@ -149,14 +171,16 @@ class _CartScreenState extends State<CartScreen> {
             ),
           ),
 
+          // Summary
           Container(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+              color: AppColors.cardColor(context),
+              borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.06),
+                  color: Colors.black.withValues(alpha: 0.06),
                   blurRadius: 12,
                   offset: const Offset(0, -4),
                 ),
@@ -164,7 +188,8 @@ class _CartScreenState extends State<CartScreen> {
             ),
             child: Column(
               children: [
-                _SummaryRow('Subtotal', '\$${cart.subtotal.toStringAsFixed(2)}'),
+                _SummaryRow('Subtotal',
+                    '\$${cart.subtotal.toStringAsFixed(2)}'),
                 const SizedBox(height: 6),
                 _SummaryRow(
                   'Shipping',
@@ -173,17 +198,20 @@ class _CartScreenState extends State<CartScreen> {
                       : '\$${cart.shipping.toStringAsFixed(2)}',
                 ),
                 const Divider(height: 20),
-                _SummaryRow('Total', '\$${cart.total.toStringAsFixed(2)}',
+                _SummaryRow(
+                    'Total',
+                    '\$${cart.total.toStringAsFixed(2)}',
                     bold: true),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Checkout coming soon!')),
-                      );
-                    },
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) =>
+                          const CheckoutScreen()),
+                    ),
                     child: const Text('Checkout'),
                   ),
                 ),
@@ -228,7 +256,9 @@ class _SummaryRow extends StatelessWidget {
             style: TextStyle(
               fontSize: bold ? 17 : 14,
               fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-              color: bold ? AppColors.textPrimary(context) : AppColors.textSecondary(context),
+              color: bold
+                  ? AppColors.textPrimary(context)
+                  : AppColors.textSecondary(context),
             )),
         Text(value,
             style: TextStyle(
