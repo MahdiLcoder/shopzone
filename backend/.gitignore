@@ -1,0 +1,3 @@
+# In the backend/ folder, create .gitignore
+echo "node_modules/
+.env" > backend/.gitignore
