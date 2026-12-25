@@ -8,6 +8,8 @@
   <strong>A modern, full-stack mobile e-commerce application built with Flutter & PostgreSQL</strong>
 </p>
 
+<p align="center">Created by <strong>Mehdi Abidi</strong></p>
+
 <p align="center">
   <a href="#features"><img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue?style=for-the-badge" alt="Platform"/></a>
   <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter"/>
