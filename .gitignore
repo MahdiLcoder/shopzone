@@ -59,3 +59,7 @@ build/
 .idea/
 .gradle/
 local.properties
+
+# Firebase app configuration (download locally when enabling Firebase)
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
